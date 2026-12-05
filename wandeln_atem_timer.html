@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wandeln · 4-7-8 Atemübung</title>
+<title>Wandeln · Langes Ausatmen · 4-7-8</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -114,20 +114,20 @@ svg.ring { width: 220px; height: 220px; transform: rotate(-90deg); }
     <button class="btn" id="btn" onclick="handleBtn()">Start</button>
   </div>
 
-  <div class="verse">„Der Herr ist nahe.<br>Und der Friede Gottes, der allen Verstand übersteigt,<br>wird eure Herzen bewachen."<br>Phil 4,5–7</div>
+  <div class="verse">„der Herr ist nahe.“ Phil 4,5<br><br>„… und der Friede Gottes, der allen Verstand übersteigt,<br>wird eure Herzen und euren Sinn bewahren in Christo Jesu.“<br>Phil 4,7</div>
 </div>
 
 <div class="done-msg" id="doneMsg">
   <div class="done-title">4 Runden · Fertig</div>
-  <div class="done-sub">Der präfrontale Kortex ist wieder zugänglich.<br>Dein Vagusnerv ist aktiv.<br><br>„Der Herr ist nahe."<br>Phil 4,5</div>
+  <div class="done-sub">Das lange Ausatmen beruhigt.<br><br>„der Herr ist nahe.“<br>Phil 4,5</div>
   <button class="btn" onclick="resetApp()" style="margin-top:8px">Nochmal</button>
 </div>
 
 <script>
 var PHASES = [
-  { label: "Einatmen",  instruction: "Durch die Nase einatmen...",  dur: 4, color: "#1D7A6B", tone: 174 },
-  { label: "Halten",    instruction: "Atem anhalten...",            dur: 7, color: "#C99400", tone: 136 },
-  { label: "Ausatmen",  instruction: "Langsam durch den Mund...",   dur: 8, color: "#2E6080", tone: 110 }
+  { label: "Einatmen",  instruction: "Durch die Nase einatmen...",  dur: 4, color: "#1D7A6B", tone: 220 },
+  { label: "Halten",    instruction: "Atem anhalten...",            dur: 7, color: "#C99400", tone: 196 },
+  { label: "Ausatmen",  instruction: "Langsam durch den Mund...",   dur: 8, color: "#2E6080", tone: 165 }
 ];
 var CIRC = 2 * Math.PI * 90; // 565.5
 
