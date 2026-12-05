@@ -142,6 +142,10 @@ body {
   min-width: 36px;
 }
 
+.prayer { min-height: 58px; margin-bottom: 14px; text-align: center; max-width: 300px; }
+.prayer-line { font-size: 20px; color: #F0EAD6; font-style: italic; line-height: 1.3; transition: opacity 0.6s; }
+.prayer-ref { font-size: 10px; color: #6A7A8A; letter-spacing: 2px; margin-top: 4px; }
+
 .hrv-bg {
   width: 76px;
   height: 3px;
@@ -278,7 +282,7 @@ body {
 
 <div id="mainScreen">
   <div class="brand">Wandeln</div>
-  <div class="subtitle">Coherent Breathing · 5,5 Atemzüge/min · HRV-Training</div>
+  <div class="subtitle">Coherent Breathing · 6 Atemzüge pro Minute · 5 s ein, 5 s aus</div>
 
   <div class="center-row">
     <div class="track-col">
@@ -298,7 +302,7 @@ body {
       <div class="divider"></div>
       <div class="stat-row">
         <div class="stat-line">
-          <div class="stat-lbl">HRV</div>
+          <div class="stat-lbl">Fortschritt</div>
           <div class="hrv-bg"><div class="hrv-fill" id="hrvFill"></div></div>
         </div>
         <div class="stat-line">
@@ -309,7 +313,17 @@ body {
     </div>
   </div>
 
+  <div class="prayer" id="prayer"><div class="prayer-line" id="prayerLine"></div><div class="prayer-ref" id="prayerRef"></div></div>
+
   <div class="controls">
+    <div class="ctrl-row">
+      <div class="ctrl-lbl">Wort</div>
+      <button class="dur-btn active" onclick="setPrayer('',this)">Aus</button>
+      <button class="dur-btn" onclick="setPrayer('phil',this)">Phil 4</button>
+      <button class="dur-btn" onclick="setPrayer('ps23',this)">Ps 23</button>
+      <button class="dur-btn" onclick="setPrayer('ps150',this)">Ps 150</button>
+    </div>
+
     <div class="ctrl-row">
       <div class="ctrl-lbl">Dauer</div>
       <button class="dur-btn active" onclick="setDur(5,this)">5 min</button>
@@ -332,8 +346,7 @@ body {
   </div>
 
   <div class="verse">
-    „Der Friede Gottes, der allen Verstand übersteigt,<br>
-    wird eure Herzen bewachen."<br>Phil 4,7
+    „… und der Friede Gottes, der allen Verstand übersteigt,<br>wird eure Herzen und euren Sinn bewahren in Christo Jesu.“<br>Phil 4,7
   </div>
 </div>
 
@@ -342,7 +355,7 @@ body {
   <div class="done-sub" id="doneSub"></div>
   <button class="btn" onclick="resetSession()">Nochmal</button>
   <div class="verse" style="margin-top:12px">
-    „Der Herr ist nahe."<br>Phil 4,5
+    „der Herr ist nahe.“<br>Phil 4,5
   </div>
 </div>
 
@@ -407,7 +420,8 @@ function startPhase(p) {
   phaseTag.className = 'phase-tag ' + p;
   ball.className = 'ball' + (p === 'exhale' ? ' exhale' : '');
   moveBall(p === 'exhale', phaseSec);
-  playTone(p === 'inhale' ? 174 : 136, phaseSec);
+  playTone(p === 'inhale' ? 220 : 165, phaseSec);
+  showPrayer(p);
   cdEl.textContent = phaseSec;
   var c = phaseSec;
   clearInterval(cTimer);
@@ -464,8 +478,7 @@ function finish() {
   mainScr.style.display = 'none';
   doneSc.classList.add('visible');
   document.getElementById('doneSub').innerHTML =
-    durMin + ' Minuten &middot; ' + cycles + ' Atemzyklen<br><br>' +
-    'Dein Vagusnerv ist aktiv.<br>Das neuroplastische Fenster ist offen.';
+    durMin + ' Minuten &middot; ' + cycles + ' Atemzüge';
 }
 
 function resetSession() {
@@ -485,9 +498,29 @@ function resetSession() {
   stopBtn.style.display = 'none';
 }
 
+// Gebetssatz: ein Halbsatz auf das Einatmen, einer auf das Ausatmen (Wortlaut Elberfelder 1905)
+var PRAYERS = {
+  phil:  { inhale: '„der Herr ist nahe.“', exhale: '„Seid um nichts besorgt“', ref: 'Phil 4,5–6' },
+  ps23:  { inhale: '„Jehova ist mein Hirte,“', exhale: '„mir wird nichts mangeln.“', ref: 'Ps 23,1' },
+  ps150: { inhale: '„Alles, was Odem hat,“', exhale: '„lobe Jah!“', ref: 'Ps 150,6' }
+};
+var prayerKey = '';
+function setPrayer(k, el) {
+  prayerKey = k;
+  var btns = el.parentNode.querySelectorAll('.dur-btn');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+  el.classList.add('active');
+  showPrayer(running ? phase : 'inhale');
+}
+function showPrayer(p) {
+  var pr = PRAYERS[prayerKey];
+  document.getElementById('prayerLine').textContent = pr ? pr[p] : '';
+  document.getElementById('prayerRef').textContent = pr ? pr.ref : '';
+}
+
 function setDur(min, el) {
   durMin = min;
-  var btns = document.querySelectorAll('.dur-btn');
+  var btns = el.parentNode.querySelectorAll('.dur-btn');
   for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
   el.classList.add('active');
 }
